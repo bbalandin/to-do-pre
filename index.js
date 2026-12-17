@@ -10,7 +10,7 @@ let items = [
 const listElement = document.querySelector(".to-do__list");
 const formElement = document.querySelector(".to-do__form");
 const inputElement = document.querySelector(".to-do__input");
-const template = document.getElementById("to-do__item-template");
+const template = document.querySelector("#to-do__item-template");
 const itemTemplate = template.content.querySelector(".to-do__item");
 const storageKey = "tasks";
 
