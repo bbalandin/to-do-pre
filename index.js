@@ -1,34 +1,23 @@
-let items = [
-  "Сделать проектную работу",
-  "Полить цветы",
-  "Пройти туториал по Реакту",
-  "Сделать фронт для своего проекта",
-  "Прогуляться по улице в солнечный день",
-  "Помыть посуду",
-];
-
 const listElement = document.querySelector(".to-do__list");
 const formElement = document.querySelector(".to-do__form");
 const inputElement = document.querySelector(".to-do__input");
 const template = document.querySelector("#to-do__item-template");
 const itemTemplate = template.content.querySelector(".to-do__item");
-const storageKey = "tasks";
 
 function loadTasks() {
-  const savedTasks = localStorage.getItem(storageKey);
-
-  if (savedTasks === null) {
-    return items;
-  }
-
   try {
+    const savedTasks = localStorage.getItem(storageKey);
+
+    if (savedTasks === null) {
+      return items;
+    }
+
     const tasks = JSON.parse(savedTasks);
 
     if (Array.isArray(tasks) && tasks.every((task) => typeof task === "string")) {
       return tasks;
     }
   } catch {
-    // Если запись повреждена, покажем начальный список.
     return items;
   }
 
@@ -47,12 +36,16 @@ function getTasksFromDOM() {
 }
 
 function saveTasks(tasks) {
-  localStorage.setItem(storageKey, JSON.stringify(tasks));
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(tasks));
+  } catch {
+    console.warn("Браузер не смог сохранить задачи. После перезагрузки изменения могут пропасть.");
+  }
 }
 
 function updateTasks() {
-  items = getTasksFromDOM();
-  saveTasks(items);
+  const tasks = getTasksFromDOM();
+  saveTasks(tasks);
 }
 
 function addTask(itemName) {
@@ -121,8 +114,8 @@ function handleFormSubmit(event) {
 
 formElement.addEventListener("submit", handleFormSubmit);
 
-items = loadTasks();
+const currentTasks = loadTasks();
 
-items.forEach((item) => {
+currentTasks.forEach((item) => {
   listElement.append(createItem(item));
 });
